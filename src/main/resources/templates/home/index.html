@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EduChat Notes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/static}">EduChat Notes</a>
+        <div>
+            <a class="btn btn-light btn-sm me-2" th:href="@{/estudiantes}">Estudiantes</a>
+            <a class="btn btn-warning btn-sm" th:href="@{/calificaciones/nueva}">Nueva calificación</a>
+            <a class="btn btn-dark" th:href="@{/chat}">Abrir chat inteligente</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="p-4 mb-4 bg-light rounded-3 shadow-sm">
+        <h1 class="display-6">Sistema académico básico con Spring Boot</h1>
+        <p class="lead">
+            Gestión de estudiantes, calificaciones y próximamente chatbot inteligente con Groq.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Total estudiantes</h5>
+                    <p class="fs-3 fw-bold" th:text="${totalEstudiantes}">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Total calificaciones</h5>
+                    <p class="fs-3 fw-bold" th:text="${totalCalificaciones}">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>En riesgo</h5>
+                    <p class="fs-3 fw-bold text-danger" th:text="${estudiantesEnRiesgo}">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Mejor promedio</h5>
+                    <p class="fw-bold"
+                       th:text="${mejorPromedio != null ? mejorPromedio.nombreCompleto : 'Sin datos'}">
+                        Sin datos
+                    </p>
+                    <small class="text-muted"
+                           th:text="${mejorPromedio != null ? mejorPromedio.promedio : ''}"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <a class="btn btn-primary" th:href="@{/estudiantes}">Gestionar estudiantes</a>
+        <a class="btn btn-success" th:href="@{/estudiantes/nuevo}">Registrar estudiante</a>
+        <a class="btn btn-warning" th:href="@{/calificaciones/nueva}">Registrar calificación</a>
+    </div>
+</div>
+</body>
+</html>
